@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Frog Crossing</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <h1>Frog Crossing</h1>
+
+  <!-- HUD: score and lives. main.js writes the text inside. -->
+  <div id="hud">SCORE: 0 | LIVES: 3</div>
+
+  <!-- The game is drawn here. Its size is set from config.js. -->
+  <canvas id="gameCanvas"></canvas>
+
+  <p class="help">Use the arrow keys to jump. One key press = one jump.</p>
+
+  <!-- Kontra library (creates the global "kontra" object) -->
+  <script src="https://unpkg.com/kontra@10.0.2/kontra.min.js"></script>
+
+  <!-- Order matters, each file uses things defined in the files above it. -->
+  <script src="js/config.js"></script>
+  <script src="js/world.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
