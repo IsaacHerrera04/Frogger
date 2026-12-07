@@ -1,0 +1,37 @@
+// config.js  (game constants)
+// The board is a grid of square tiles.
+
+const TILE_SIZE = 64;              // size of one tile in pixels
+const COLS = 12;                   // tiles per row
+const ROWS = 6;                    // number of rows
+
+const CANVAS_WIDTH = COLS * TILE_SIZE;   // 12 * 64 = 768 px
+const CANVAS_HEIGHT = ROWS * TILE_SIZE;  //  6 * 64 = 384 px
+
+// Which row is which (row 0 is the top of the screen).
+const GOAL_ROW = 0;          // top grass: the frog wants to reach it
+const START_ROW = ROWS - 1;  // bottom grass: where the frog starts (row 5)
+
+// Game rules
+const START_LIVES = 3;
+const POINTS_PER_CROSSING = 100;
+
+// Colors used to draw the world
+const COLORS = {
+  grass: '#4caf50',
+  grassDark: '#388e3c',
+  road: '#333333',
+  laneLine: '#f5f5f5',
+  roadEdge: '#ffeb3b'
+};
+
+// The 4 road lanes.
+//   row       -> which grid row the lane uses
+//   direction -> 1 = cars go right, -1 = cars go left
+//   speed     -> pixels per frame 
+const LANES = [
+  { row: 1, direction: -1, speed: 2.0 },
+  { row: 2, direction:  1, speed: 1.5 },
+  { row: 3, direction: -1, speed: 2.5 },
+  { row: 4, direction:  1, speed: 1.0 }
+];
