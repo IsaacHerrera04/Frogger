@@ -11,6 +11,7 @@ const CANVAS_HEIGHT = ROWS * TILE_SIZE;  //  6 * 64 = 384 px
 // Which row is which (row 0 is the top of the screen).
 const GOAL_ROW = 0;          // top grass: the frog wants to reach it
 const START_ROW = ROWS - 1;  // bottom grass: where the frog starts (row 5)
+const START_COL = Math.floor(COLS / 2);  // middle column: where the frog starts (col 6)
 
 // Game rules
 const START_LIVES = 3;
