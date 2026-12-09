@@ -26,13 +26,22 @@ const COLORS = {
   roadEdge: '#ffeb3b'
 };
 
+// Cars are 1.5 tiles long and 1 tile tall.
+const CAR_WIDTH = TILE_SIZE * 1.5;   // 96 px
+
+// How many pixels the frog's hitbox is shrunk on each side,
+// so a car that only touches the frog's toes does not count as a hit.
+const HIT_MARGIN = 12;
+
 // The 4 road lanes.
 //   row       -> which grid row the lane uses
 //   direction -> 1 = cars go right, -1 = cars go left
-//   speed     -> pixels per frame 
+//   speed     -> pixels per frame
+//   cars      -> how many cars drive in this lane
+//   color     -> body color of the cars in this lane
 const LANES = [
-  { row: 1, direction: -1, speed: 2.0 },
-  { row: 2, direction:  1, speed: 1.5 },
-  { row: 3, direction: -1, speed: 2.5 },
-  { row: 4, direction:  1, speed: 1.0 }
+  { row: 1, direction: -1, speed: 2.0, cars: 3, color: '#e53935' },
+  { row: 2, direction:  1, speed: 1.5, cars: 2, color: '#1e88e5' },
+  { row: 3, direction: -1, speed: 2.5, cars: 3, color: '#fb8c00' },
+  { row: 4, direction:  1, speed: 1.0, cars: 2, color: '#8e24aa' }
 ];
