@@ -45,3 +45,37 @@ function getFrogSVG() {
 function createFrogImage() {
   return svgToImage(getFrogSVG());
 }
+
+// A car seen from above. The drawing faces RIGHT (headlights on the right).
+// For cars that go left we mirror it: translate + scale(-1, 1) flips
+// the drawing horizontally, like looking at it in a mirror.
+function getCarSVG(color, direction) {
+  const flip = direction === -1 ? 'translate(96,0) scale(-1,1)' : '';
+  return `<svg xmlns="http://www.w3.org/2000/svg" width="${CAR_WIDTH}" height="${TILE_SIZE}" viewBox="0 0 96 64">
+    <g transform="${flip}">
+      <!-- wheels -->
+      <rect x="14" y="8"  width="16" height="8" rx="2" fill="#212121"/>
+      <rect x="62" y="8"  width="16" height="8" rx="2" fill="#212121"/>
+      <rect x="14" y="48" width="16" height="8" rx="2" fill="#212121"/>
+      <rect x="62" y="48" width="16" height="8" rx="2" fill="#212121"/>
+      <!-- body -->
+      <rect x="6" y="12" width="84" height="40" rx="10" fill="${color}" stroke="#212121" stroke-width="2"/>
+      <!-- roof (a bit darker than the body) -->
+      <rect x="30" y="17" width="26" height="30" rx="4" fill="rgba(0,0,0,0.2)"/>
+      <!-- windows: front (right) and rear (left) -->
+      <rect x="58" y="17" width="12" height="30" rx="3" fill="#b3e5fc"/>
+      <rect x="18" y="19" width="8"  height="26" rx="2" fill="#b3e5fc"/>
+      <!-- headlights -->
+      <circle cx="87" cy="19" r="3" fill="#fff59d"/>
+      <circle cx="87" cy="45" r="3" fill="#fff59d"/>
+    </g>
+  </svg>`;
+}
+
+// Returns a Promise with an ARRAY of car images, one per lane
+// (carImages[0] is for LANES[0], carImages[1] for LANES[1], ...).
+// Promise.all waits until ALL the images are loaded.
+function createCarImages() {
+  const promises = LANES.map((lane) => svgToImage(getCarSVG(lane.color, lane.direction)));
+  return Promise.all(promises);
+}
