@@ -49,3 +49,20 @@ function drawWorld(ctx) {
   drawRoad(ctx);                 // the lanes
   drawGrassRow(ctx, START_ROW);  // bottom grass (start)
 }
+
+// Draws a dark layer over the whole game with a title and a subtitle.
+// Used for the GAME OVER screen (same idea as the overlay in class).
+function drawOverlay(ctx, title, subtitle, color) {
+  ctx.fillStyle = 'rgba(0, 0, 0, 0.75)';   // black, 75% opaque
+  ctx.fillRect(0, 0, CANVAS_WIDTH, CANVAS_HEIGHT);
+
+  ctx.textAlign = 'center';                // x is the CENTER of the text
+
+  ctx.fillStyle = color;
+  ctx.font = 'bold 40px "Courier New", monospace';
+  ctx.fillText(title, CANVAS_WIDTH / 2, CANVAS_HEIGHT / 2 - 15);
+
+  ctx.fillStyle = '#ffffff';
+  ctx.font = '20px "Courier New", monospace';
+  ctx.fillText(subtitle, CANVAS_WIDTH / 2, CANVAS_HEIGHT / 2 + 25);
+}
