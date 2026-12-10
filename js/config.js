@@ -17,6 +17,12 @@ const START_COL = Math.floor(COLS / 2);  // middle column: where the frog starts
 const START_LIVES = 3;
 const POINTS_PER_CROSSING = 100;
 
+// Every time the frog reaches the goal the level goes up and the cars
+// get 20% faster than their base speed, up to 3 times the base speed.
+//   level 1 -> x1.0, level 2 -> x1.2, level 3 -> x1.4 ... max x3.0
+const SPEED_INCREASE = 0.2;
+const MAX_SPEED_MULTIPLIER = 3;
+
 // Colors used to draw the world
 const COLORS = {
   grass: '#4caf50',
