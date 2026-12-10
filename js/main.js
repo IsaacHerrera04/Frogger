@@ -18,13 +18,20 @@ initKeys();
 
 let score = 0;
 let lives = START_LIVES;
+let level = 1;               // goes up by 1 every time the frog reaches the goal
 let gameState = 'PLAYING';   // 'PLAYING' or 'GAMEOVER'
 
-// HUD (score and lives above the canvas)
+// How fast the cars go in the current level (1 = base speed).
+// Math.min keeps it from going above MAX_SPEED_MULTIPLIER.
+function getSpeedMultiplier() {
+  return Math.min(1 + (level - 1) * SPEED_INCREASE, MAX_SPEED_MULTIPLIER);
+}
+
+// HUD (score, lives and level above the canvas)
 const hudElement = document.getElementById('hud');
 
 function updateHUD() {
-  hudElement.textContent = `SCORE: ${score} | LIVES: ${lives}`;
+  hudElement.textContent = `SCORE: ${score} | LIVES: ${lives} | LEVEL: ${level}`;
 }
 
 // The images take a moment to load, so the game starts only when
@@ -38,8 +45,10 @@ Promise.all([createFrogImage(), createCarImages()]).then(([frogImage, carImages]
   function startNewGame() {
     score = 0;
     lives = START_LIVES;
+    level = 1;
     gameState = 'PLAYING';
     frog.resetPosition();
+    setCarsSpeed(cars, getSpeedMultiplier());   // back to base speed
     updateHUD();
   }
 
@@ -69,9 +78,12 @@ Promise.all([createFrogImage(), createCarImages()]).then(([frogImage, carImages]
       frog.update();
       cars.forEach((car) => car.update());
 
-      // Did the frog reach the top grass? +100 points and back to the start.
+      // Did the frog reach the top grass?
+      // +100 points, next level (faster cars) and back to the start.
       if (frog.row === GOAL_ROW) {
         score += POINTS_PER_CROSSING;
+        level++;
+        setCarsSpeed(cars, getSpeedMultiplier());
         updateHUD();
         frog.resetPosition();
       }
