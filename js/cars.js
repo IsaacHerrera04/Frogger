@@ -14,7 +14,8 @@ function createCar(lane, image, x) {
     image: image,
     x: x,
     y: lane.row * TILE_SIZE,
-    dx: lane.speed * lane.direction,   // velocity: + goes right, - goes left
+    baseDx: lane.speed * lane.direction,  // speed at level 1 (never changes)
+    dx: lane.speed * lane.direction,      // current velocity: + goes right, - goes left
 
     update() {
       // advance() is a Kontra function: it adds dx to x (moves the car).
@@ -45,6 +46,15 @@ function createCars(carImages) {
   });
 
   return cars;
+}
+
+// Changes the speed of every car.
+// multiplier 1 = base speed, 1.2 = 20% faster, 2 = twice as fast...
+// We always multiply baseDx (not dx), so the speed never grows by accident.
+function setCarsSpeed(cars, multiplier) {
+  cars.forEach((car) => {
+    car.dx = car.baseDx * multiplier;
+  });
 }
 
 // Returns true if the car is touching the frog.
